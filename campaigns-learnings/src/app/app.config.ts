@@ -2,7 +2,7 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChang
 import { provideRouter } from '@angular/router';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { provideAnimations } from '@angular/platform-browser/animations';
-import { MessageService } from 'primeng/api';
+import { provideToastr } from 'ngx-toastr';
 import { ConfirmationService } from 'primeng/api';
 
 import { routes } from './app.routes';
@@ -14,7 +14,17 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(withInterceptorsFromDi()),
     provideAnimations(),
-    MessageService,
+    provideToastr({
+      timeOut: 1000,
+      positionClass: 'toast-top-right',
+      preventDuplicates: true,
+      progressBar: true,
+      closeButton: true,
+      newestOnTop: true,
+      maxOpened: 5,
+      autoDismiss: true,
+      tapToDismiss: true,
+    }),
     ConfirmationService
   ]
 };

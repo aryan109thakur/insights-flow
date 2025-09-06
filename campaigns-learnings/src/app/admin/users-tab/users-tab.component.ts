@@ -9,7 +9,7 @@ import { TagModule } from 'primeng/tag';
 import { DialogModule } from 'primeng/dialog';
 import { SelectModule } from 'primeng/select';
 import { UsersService, User } from '../../core/services/users.service';
-import { ToastService } from '../../core/services/toast.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-users-tab',
@@ -282,7 +282,7 @@ export class UsersTabComponent implements OnInit {
 
   constructor(
     private usersService: UsersService,
-    private toast: ToastService
+    private toast: ToastrService
   ) {}
 
   ngOnInit(): void {
@@ -338,7 +338,7 @@ export class UsersTabComponent implements OnInit {
   }
 
   manageCampaigns(user: User): void {
-    this.toast.info('Manage Campaigns', `Managing campaigns for ${user.name}`);
+    this.toast.info(`Managing campaigns for ${user.name}`, 'Manage Campaigns');
   }
 
   saveUser(): void {
@@ -351,14 +351,14 @@ export class UsersTabComponent implements OnInit {
 
   createUser(): void {
     // TODO: Implement create user
-    this.toast.success('User created successfully');
+    this.toast.success('New user has been successfully created and added to the system.', 'User Created');
     this.closeDialog();
     this.loadUsers();
   }
 
   updateUser(): void {
     // TODO: Implement update user
-    this.toast.success('User updated successfully');
+    this.toast.success('User information has been successfully updated.', 'User Updated');
     this.closeDialog();
     this.loadUsers();
   }

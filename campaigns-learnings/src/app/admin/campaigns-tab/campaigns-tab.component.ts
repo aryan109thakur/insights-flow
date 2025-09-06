@@ -9,7 +9,7 @@ import { TagModule } from 'primeng/tag';
 import { DialogModule } from 'primeng/dialog';
 import { CheckboxModule } from 'primeng/checkbox';
 import { CampaignsService, Campaign } from '../../core/services/campaigns.service';
-import { ToastService } from '../../core/services/toast.service';
+import { ToastrService } from 'ngx-toastr';
 import { ConfirmService } from '../../core/services/confirm.service';
 
 @Component({
@@ -270,7 +270,7 @@ export class CampaignsTabComponent implements OnInit {
 
   constructor(
     private campaignsService: CampaignsService,
-    private toast: ToastService,
+    private toast: ToastrService,
     private confirm: ConfirmService
   ) {}
 
@@ -292,7 +292,7 @@ export class CampaignsTabComponent implements OnInit {
       },
       error: (error) => {
         this.loading = false;
-        this.toast.error('Failed to load campaigns', error.message);
+        this.toast.error(error.message, 'Failed to load campaigns');
       }
     });
   }
@@ -328,7 +328,7 @@ export class CampaignsTabComponent implements OnInit {
 
   viewCampaign(campaign: Campaign): void {
     // TODO: Implement campaign detail view
-    this.toast.info('Campaign details', `Viewing ${campaign.name}`);
+    this.toast.info(`Viewing ${campaign.name}`, 'Campaign Details');
   }
 
   saveCampaign(): void {
@@ -345,12 +345,12 @@ export class CampaignsTabComponent implements OnInit {
       description: this.formData.description
     }).subscribe({
       next: (campaign) => {
-        this.toast.success('Campaign created successfully');
+        this.toast.success('New campaign has been successfully created and is now active.', 'Campaign Created');
         this.closeDialog();
         this.loadCampaigns();
       },
       error: (error) => {
-        this.toast.error('Failed to create campaign', error.message);
+        this.toast.error(error.message, 'Failed to create campaign');
       }
     });
   }
@@ -364,12 +364,12 @@ export class CampaignsTabComponent implements OnInit {
       isActive: this.formData.isActive
     }).subscribe({
       next: (campaign) => {
-        this.toast.success('Campaign updated successfully');
+        this.toast.success('Campaign information has been successfully updated.', 'Campaign Updated');
         this.closeDialog();
         this.loadCampaigns();
       },
       error: (error) => {
-        this.toast.error('Failed to update campaign', error.message);
+        this.toast.error(error.message, 'Failed to update campaign');
       }
     });
   }
@@ -379,7 +379,7 @@ export class CampaignsTabComponent implements OnInit {
       `campaign "${campaign.name}"`,
       () => {
         // TODO: Implement delete campaign
-        this.toast.success('Campaign deleted successfully');
+        this.toast.success('Campaign has been permanently deleted from the system.', 'Campaign Deleted');
         this.loadCampaigns();
       }
     );

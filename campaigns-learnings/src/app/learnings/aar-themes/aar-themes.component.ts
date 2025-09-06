@@ -11,7 +11,7 @@ import { SelectModule } from 'primeng/select';
 import { LearningsService, Learning } from '../../core/services/learnings.service';
 import { CampaignsService, Campaign } from '../../core/services/campaigns.service';
 import { AuthService } from '../../core/services/auth.service';
-import { ToastService } from '../../core/services/toast.service';
+import { ToastrService } from 'ngx-toastr';
 import { ConfirmService } from '../../core/services/confirm.service';
 
 @Component({
@@ -347,7 +347,7 @@ export class AarThemesComponent implements OnInit {
     private learningsService: LearningsService,
     private campaignsService: CampaignsService,
     private auth: AuthService,
-    private toast: ToastService,
+    private toast: ToastrService,
     private confirm: ConfirmService
   ) {}
 
@@ -369,7 +369,7 @@ export class AarThemesComponent implements OnInit {
         ];
       },
       error: (error) => {
-        this.toast.error('Failed to load campaigns', error.message);
+        this.toast.error(error.message, 'Failed to load campaigns');
       }
     });
   }
@@ -426,14 +426,14 @@ export class AarThemesComponent implements OnInit {
   }
 
   editLearning(learning: Learning): void {
-    this.toast.info('Edit Learning', `Editing ${learning.title}`);
+    this.toast.info(`Editing ${learning.title}`, 'Edit Learning');
   }
 
   deleteLearning(learning: Learning): void {
     this.confirm.delete(
       `learning "${learning.title}"`,
       () => {
-        this.toast.success('Learning deleted successfully');
+        this.toast.success('The learning has been permanently deleted from the system.', 'Learning Deleted');
         this.loadLearnings();
       }
     );

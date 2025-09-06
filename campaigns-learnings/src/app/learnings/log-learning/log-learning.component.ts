@@ -9,7 +9,7 @@ import { CheckboxModule } from 'primeng/checkbox';
 import { ButtonModule } from 'primeng/button';
 import { CampaignsService, Campaign } from '../../core/services/campaigns.service';
 import { LearningsService, CreateLearningRequest } from '../../core/services/learnings.service';
-import { ToastService } from '../../core/services/toast.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-log-learning',
@@ -22,7 +22,7 @@ import { ToastService } from '../../core/services/toast.service';
     TextareaModule,
     SelectModule,
     CheckboxModule,
-    ButtonModule
+    ButtonModule,
   ],
   template: `
     <div class="log-learning">
@@ -212,7 +212,7 @@ export class LogLearningComponent implements OnInit {
   constructor(
     private campaignsService: CampaignsService,
     private learningsService: LearningsService,
-    private toast: ToastService
+    private toast: ToastrService
   ) {}
 
   ngOnInit(): void {
@@ -229,7 +229,7 @@ export class LogLearningComponent implements OnInit {
         }));
       },
       error: (error) => {
-        this.toast.error('Failed to load campaigns', error.message);
+        this.toast.error(error.message, 'Failed to load campaigns');
       }
     });
   }
@@ -247,13 +247,13 @@ export class LogLearningComponent implements OnInit {
 
     this.learningsService.createLearning(this.formData.campaignId, learningData).subscribe({
       next: (learning) => {
-        this.toast.success('Learning logged successfully!');
+        this.toast.success('Your learning has been successfully logged and shared with the team!', 'Learning Logged');
         this.clearForm();
         this.loading = false;
       },
       error: (error) => {
         this.loading = false;
-        this.toast.error('Failed to log learning', error.message);
+        this.toast.error(error.message, 'Failed to log learning');
       }
     });
   }
