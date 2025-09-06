@@ -1,0 +1,44 @@
+[
+  {
+    "_id": "1",
+    "campaignId": "1",
+    "groupId": "group1",
+    "userId": "2",
+    "title": "Learning about project management",
+    "content": "Key insights from managing the Q1 project...",
+    "anonymous": false,
+    "authorSnapshot": {
+      "name": "Jane Member",
+      "email": "member@example.com"
+    },
+    "createdAt": "2024-01-10T00:00:00Z"
+  },
+  {
+    "_id": "2",
+    "campaignId": "1",
+    "groupId": "group1",
+    "userId": "2",
+    "title": "Anonymous feedback",
+    "content": "This is anonymous feedback about the process...",
+    "anonymous": true,
+    "authorSnapshot": {
+      "name": "Anonymous",
+      "email": "anonymous@example.com"
+    },
+    "createdAt": "2024-01-12T00:00:00Z"
+  },
+  {
+    "_id": "3",
+    "campaignId": "2",
+    "groupId": "group2",
+    "userId": "3",
+    "title": "Safety observation",
+    "content": "Important safety observation from the field...",
+    "anonymous": false,
+    "authorSnapshot": {
+      "name": "Bob User",
+      "email": "bob@example.com"
+    },
+    "createdAt": "2024-01-20T00:00:00Z"
+  }
+]

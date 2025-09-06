@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1",
+    "name": "Q1 2024 Campaign",
+    "description": "First quarter learning campaign",
+    "userId": "1",
+    "isActive": true,
+    "createdAt": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": "2",
+    "name": "Safety Training",
+    "description": "Workplace safety learning initiative",
+    "userId": "1",
+    "isActive": true,
+    "createdAt": "2024-01-15T00:00:00Z"
+  },
+  {
+    "id": "3",
+    "name": "Archived Campaign",
+    "description": "Old campaign for reference",
+    "userId": "2",
+    "isActive": false,
+    "createdAt": "2023-12-01T00:00:00Z"
+  }
+]

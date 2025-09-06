@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1",
+    "name": "John Admin",
+    "email": "admin@example.com",
+    "role": "admin",
+    "avatarUrl": "https://via.placeholder.com/40",
+    "createdAt": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": "2",
+    "name": "Jane Member",
+    "email": "member@example.com",
+    "role": "member",
+    "avatarUrl": "https://via.placeholder.com/40",
+    "createdAt": "2024-01-02T00:00:00Z"
+  },
+  {
+    "id": "3",
+    "name": "Bob User",
+    "email": "bob@example.com",
+    "role": "member",
+    "avatarUrl": null,
+    "createdAt": "2024-01-03T00:00:00Z"
+  }
+]

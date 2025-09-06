@@ -1,0 +1,26 @@
+[
+  {
+    "campaignId": "1",
+    "userId": "1",
+    "role": "admin",
+    "assignedAt": "2024-01-01T00:00:00Z"
+  },
+  {
+    "campaignId": "1",
+    "userId": "2",
+    "role": "member",
+    "assignedAt": "2024-01-02T00:00:00Z"
+  },
+  {
+    "campaignId": "2",
+    "userId": "1",
+    "role": "admin",
+    "assignedAt": "2024-01-15T00:00:00Z"
+  },
+  {
+    "campaignId": "2",
+    "userId": "3",
+    "role": "member",
+    "assignedAt": "2024-01-16T00:00:00Z"
+  }
+]
