@@ -9,6 +9,7 @@ export interface User {
   role: string;
   avatarUrl?: string;
   createdAt: string;
+  isActive?: boolean;
 }
 
 export interface UpdateUserRequest {

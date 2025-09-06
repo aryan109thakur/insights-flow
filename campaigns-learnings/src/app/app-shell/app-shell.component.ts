@@ -373,18 +373,7 @@ export class AppShellComponent implements OnInit {
       this.menuItems.unshift({
         label: 'Admin',
         icon: 'pi pi-cog',
-        items: [
-          {
-            label: 'Campaigns',
-            icon: 'pi pi-briefcase',
-            routerLink: '/admin/campaigns'
-          },
-          {
-            label: 'Users',
-            icon: 'pi pi-users',
-            routerLink: '/admin/users'
-          }
-        ]
+        routerLink: '/admin'
       });
     }
   }

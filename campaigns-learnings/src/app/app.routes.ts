@@ -18,11 +18,7 @@ export const routes: Routes = [
     loadComponent: () => import('./app-shell/app-shell.component').then(m => m.AppShellComponent),
     children: [
       {
-        path: 'campaigns',
-        loadComponent: () => import('./admin/admin-page/admin-page.component').then(m => m.AdminPageComponent)
-      },
-      {
-        path: 'users',
+        path: '',
         loadComponent: () => import('./admin/admin-page/admin-page.component').then(m => m.AdminPageComponent)
       }
     ]

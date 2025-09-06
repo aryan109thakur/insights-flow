@@ -22,5 +22,61 @@
     "userId": "2",
     "isActive": false,
     "createdAt": "2023-12-01T00:00:00Z"
+  },
+  {
+    "id": "4",
+    "name": "Digital Transformation",
+    "description": "Modern technology adoption training",
+    "userId": "3",
+    "isActive": true,
+    "createdAt": "2024-02-01T00:00:00Z"
+  },
+  {
+    "id": "5",
+    "name": "Leadership Development",
+    "description": "Executive leadership skills program",
+    "userId": "4",
+    "isActive": true,
+    "createdAt": "2024-02-10T00:00:00Z"
+  },
+  {
+    "id": "6",
+    "name": "Customer Service Excellence",
+    "description": "Enhanced customer interaction training",
+    "userId": "5",
+    "isActive": true,
+    "createdAt": "2024-02-15T00:00:00Z"
+  },
+  {
+    "id": "7",
+    "name": "Data Analytics Bootcamp",
+    "description": "Advanced data analysis techniques",
+    "userId": "6",
+    "isActive": true,
+    "createdAt": "2024-02-20T00:00:00Z"
+  },
+  {
+    "id": "8",
+    "name": "Cybersecurity Awareness",
+    "description": "Information security best practices",
+    "userId": "7",
+    "isActive": true,
+    "createdAt": "2024-03-01T00:00:00Z"
+  },
+  {
+    "id": "9",
+    "name": "Project Management",
+    "description": "Agile and traditional project methodologies",
+    "userId": "8",
+    "isActive": true,
+    "createdAt": "2024-03-05T00:00:00Z"
+  },
+  {
+    "id": "10",
+    "name": "Sales Training Program",
+    "description": "Advanced sales techniques and strategies",
+    "userId": "9",
+    "isActive": true,
+    "createdAt": "2024-03-10T00:00:00Z"
   }
 ]
